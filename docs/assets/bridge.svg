@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="296" viewBox="0 0 1040 296" role="img" aria-labelledby="title desc">
+  <title id="title">A bridge between two edge-connected components</title>
+  <desc id="desc">Two triangles are joined by edge 3–4. Removing this bridge separates vertices 1, 2, 3 from 4, 5, 6. Vertices 3 and 4 are articulation points.</desc>
+  <rect x="1" y="1" width="1038" height="294" rx="18" fill="#101b30" stroke="#304466" stroke-width="2"/>
+  <g font-family="system-ui, Segoe UI, sans-serif">
+    <text x="38" y="53" font-size="27" font-weight="700" fill="#f3f7ff">One bridge, two components</text>
+    <path d="M170 112L170 217 362 165z" fill="#173c43" stroke="#54f0c4" stroke-width="2.5"/>
+    <path d="M870 112L870 217 678 165z" fill="#29294e" stroke="#bca9ff" stroke-width="2.5"/>
+    <path d="M384 165H656" stroke="#ffc482" stroke-width="4" stroke-dasharray="9 6"/>
+    <rect x="471" y="148" width="98" height="34" rx="8" fill="#50342a" stroke="#ffc482"/>
+    <text x="520" y="171" fill="#ffe2c1" text-anchor="middle" font-size="18" font-weight="700">bridge</text>
+    <g fill="#142740" stroke-width="2.5">
+      <circle cx="170" cy="112" r="22" stroke="#54f0c4"/><circle cx="170" cy="217" r="22" stroke="#54f0c4"/>
+      <circle cx="362" cy="165" r="23" stroke="#ffc482"/><circle cx="678" cy="165" r="23" stroke="#ffc482"/>
+      <circle cx="870" cy="112" r="22" stroke="#bca9ff"/><circle cx="870" cy="217" r="22" stroke="#bca9ff"/>
+    </g>
+    <g fill="#f3f7ff" font-size="20" font-weight="700" text-anchor="middle">
+      <text x="170" y="119">1</text><text x="170" y="224">2</text><text x="362" y="172">3</text>
+      <text x="678" y="172">4</text><text x="870" y="119">5</text><text x="870" y="224">6</text>
+    </g>
+    <text x="520" y="252" fill="#d4dff3" text-anchor="middle" font-size="19">Vertices 3 and 4 are articulation points</text>
+  </g>
+</svg>
