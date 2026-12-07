@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" role="img" aria-labelledby="title desc">
+  <title id="title">Dijkstra’s algorithm on the demo graph</title>
+  <desc id="desc">The shortest directed route from A to E goes through C, B and D. The edge weights are 2, 1, 2 and 2, for a total of 7.</desc>
+  <defs>
+    <marker id="mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#54f0c4"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#93a9ca"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="328" rx="18" fill="#101b30" stroke="#304466" stroke-width="2"/>
+  <g font-family="system-ui, Segoe UI, sans-serif">
+    <text x="38" y="53" font-size="27" font-weight="700" fill="#f3f7ff">Shortest weighted route</text>
+    <text x="41" y="299" font-size="23" font-weight="650" fill="#54f0c4">A → C → B → D → E</text>
+    <text x="993" y="299" text-anchor="end" font-size="21" fill="#d4dff3">Total cost 7</text>
+    <g fill="none" stroke="#93a9ca" stroke-width="2.5" marker-end="url(#gray)">
+      <path d="M124 144L435 116"/>
+      <path d="M337 213L672 175"/>
+    </g>
+    <g fill="none" stroke="#54f0c4" stroke-width="3.3" marker-end="url(#mint)">
+      <path d="M122 157L279 209"/>
+      <path d="M332 204L443 132"/>
+      <path d="M494 119L672 165"/>
+      <path d="M730 173L900 173"/>
+    </g>
+    <g font-size="20" font-weight="650" text-anchor="middle" fill="#d4dff3">
+      <text x="258" y="117">7</text><text x="535" y="213">6</text>
+      <text x="196" y="207" fill="#54f0c4">2</text><text x="387" y="157" fill="#54f0c4">1</text>
+      <text x="589" y="132" fill="#54f0c4">2</text><text x="818" y="156" fill="#54f0c4">2</text>
+    </g>
+    <g fill="#193953" stroke="#54f0c4" stroke-width="2.5">
+      <circle cx="97" cy="147" r="26"/><circle cx="307" cy="218" r="26"/><circle cx="465" cy="112" r="26"/>
+      <circle cx="702" cy="173" r="26"/><circle cx="930" cy="173" r="26"/>
+    </g>
+    <g fill="#f3f7ff" font-size="22" font-weight="700" text-anchor="middle">
+      <text x="97" y="155">A</text><text x="307" y="226">C</text><text x="465" y="120">B</text>
+      <text x="702" y="181">D</text><text x="930" y="181">E</text>
+    </g>
+  </g>
+</svg>
