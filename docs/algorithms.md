@@ -39,8 +39,8 @@ Following predecessors backward from E yields E, D, B, C, A. Reversing them prod
 
 ## Original judge programs
 
-The five targets under [`Trees/`](../Trees/TASKS.md) read `n m` followed by `m` one-based vertex pairs from standard input. For example, the following prints one bridge, with input edge ID `3`.
+The five original targets under [`exercises/graphs/`](../exercises/graphs/TASKS.md) read `n m` followed by `m` one-based vertex pairs from standard input. The following prints one bridge with input edge ID `3`.
 
 ```sh
-printf '3 3\n1 2\n1 2\n2 3\n' | ./build/dev/bridges
+printf '3 3\n1 2\n1 2\n2 3\n' | ./build/dev/exercises/bridges
 ```

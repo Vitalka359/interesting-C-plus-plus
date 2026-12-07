@@ -4,7 +4,7 @@
 
 A C++17 portfolio project that turns graph problems into a reusable library, runnable examples, and testable command-line solutions. Find a route, detect a single point of failure, schedule dependencies, or compute a network’s maximum throughput.
 
-[Русская версия](README.ru.md) · [Build and test](#build-and-test) · [Algorithm reference](docs/algorithms.md) · [Repository audit](docs/audit.md) · [CI runs](https://github.com/Vitalka359/interesting-C-plus-plus/actions/workflows/ci.yml)
+[Русская версия](README.ru.md) · [Exercise catalog](exercises/README.md) · [Build and test](#build-and-test) · [Algorithm reference](docs/algorithms.md) · [CI runs](https://github.com/Vitalka359/interesting-C-plus-plus/actions/workflows/ci.yml)
 
 ## Find a route
 
@@ -31,11 +31,11 @@ See the [runnable example](examples/graph_demo.cpp) and the [step-by-step trace]
 
 ![A bridge between two triangles. Removing edge 3–4 splits the graph, and vertices 3 and 4 are articulation points.](docs/assets/bridge.svg)
 
-The public interface is in [`include/graph_lab/graph.hpp`](include/graph_lab/graph.hpp). An adjacency list keeps stable insertion-order edge IDs, so parallel edges remain distinguishable. Graph storage uses zero-based vertex IDs. The five original [judge programs](Trees/TASKS.md) keep their one-based input and output.
+The public interface is in [`include/graph_lab/graph.hpp`](include/graph_lab/graph.hpp). An adjacency list keeps stable insertion-order edge IDs, so parallel edges remain distinguishable. Graph storage uses zero-based vertex IDs. The original [graph exercises](exercises/graphs/TASKS.md) keep their one-based input and output.
 
 ## Build and test
 
-Requires CMake 3.25+ and a C++17 compiler. There are no third-party C++ dependencies.
+Requires CMake 3.25+, a C++17 compiler, and Python 3.8+ for CTest. There are no third-party C++ or Python packages. Use `-DBUILD_TESTING=OFF` to build without Python.
 
 **Linux or macOS with Ninja**
 
@@ -57,12 +57,25 @@ ctest --test-dir build/msvc -C Debug --output-on-failure
 .\build\msvc\Debug\graph_demo.exe
 ```
 
-CTest runs the library suite, the routing demonstration and all five judge applications. The suite checks a 100,000-vertex chain, seeded multigraphs against a deletion oracle, and flow values against exhaustive minimum cuts on small networks. GitHub Actions is configured for GCC, Clang with AddressSanitizer and UndefinedBehaviorSanitizer, and MSVC.
+CTest runs the library suite, the routing demonstration, and all 12 exercise programs. Every exercise has paired input/output fixtures and a seeded check against a simple reference implementation. Graph-library tests also cover a 100,000-vertex chain and compare maximum flow with exhaustive minimum cuts on small networks. CI runs on GCC, Clang with AddressSanitizer and UndefinedBehaviorSanitizer, and MSVC.
+
+```sh
+ctest --preset dev -L '^exercise$'   # all file-based examples
+ctest --preset dev -L '^bridges$'    # fixtures and reference checks for one exercise
+```
+
+On Windows, replace `--preset dev` with `--test-dir build/msvc -C Debug`.
 
 ## Measure locally
 
 Run [`graph_benchmark`](examples/graph_benchmark.cpp) from a Release build. With Ninja, use `cmake --preset release`, `cmake --build --preset release`, then `./build/release/graph_benchmark`. With Visual Studio, build with `--config Release` and run `.\build\msvc\Release\graph_benchmark.exe`. It generates a fixed graph, verifies that both algorithms agree and prints medians from seven timed runs per algorithm. Graph construction and result validation are outside the timed intervals. Results depend on the machine and compiler.
 
-## Original collection
+## Repository map
 
-The repository still includes the [segment-tree exercises](segment%20tree/TASKS.md), [sorting experiments](sort_by_hands.cpp), [manual regex implementation](regex_by_hands.cpp) and [string parsing experiment](parsoch.cpp). These standalone programs sit outside the graph build. See the [audit](docs/audit.md) for the scope of the migration and remaining limitations.
+| Directory | Contents |
+| --- | --- |
+| [`include/graph_lab/`](include/graph_lab/) and [`src/`](src/) | Public graph API and its implementation |
+| [`exercises/`](exercises/README.md) | Problem statements and standalone solutions grouped by graphs, arrays, strings, and sorting |
+| [`tests/`](tests/README.md) | Library checks, reusable exercise fixtures, and seeded test generators |
+| [`examples/`](examples/) | Shortest-route demonstration and local benchmark |
+| [`docs/`](docs/) | Algorithm reference, SVG artwork, and the [repository audit](docs/audit.md) |
